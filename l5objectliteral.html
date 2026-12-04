@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Literal</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => object
+
+        let person1 = {
+            name:"Aung Aung",
+            age:20,
+            gender:"male"
+        };
+
+        console.log(person1); // {name: 'Aung Aung', age: 20, gender: 'male'}
+        console.log(person1.name); // Aung Aung
+        console.log(person1["name"]); // Aung Aung
+
+        person1.city = "Yangon";
+        console.log(person1); // {name: 'Aung Aung', age: 20, gender: 'male', city: 'Yangon'}
+
+        let person2 = person1;
+        console.log(person2); // {name: 'Aung Aung', age: 20, gender: 'male', city: 'Yangon'}
+
+        person2.hobby = "sport"; // added
+        person2.age = 30; // upddate
+        console.log(person2); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+        console.log(person1); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+
+
+        let person3 = Object.freeze(person1);
+        console.log(person3); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+
+        person3.phone = "09123456789"; // added
+        person3.age = 40; // update
+        console.log(person3); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+        console.log(person1); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+        console.log(person2); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+        console.log(person3.name);
+        console.log(person3["name"]);
+
+
+        const employees = {
+            name:"yu yu",
+            position:"Graphic Designer",
+            salary:700000
+        };
+
+        console.log(employees.name);
+        console.log(employees.position);
+        console.log(employees.salary);
+
+        const {name,position,salary} = employees;
+        console.log(name);
+        console.log(position);
+        console.log(salary);
+
+
+        const employers = {
+            fullname:"Thuzar Aung",
+            company:"ABC Co.,Ltd",
+            address:"Yangon",
+            posts:{
+                officestaff:{
+                    gender:"Female",
+                    salary:600000
+                },
+                driver:{
+                    gender:"Male",
+                    salary:400000
+                }
+            },
+            links:{
+                social:{
+                    gmail:"hr@abc.com",
+                    facebook:"https://facebook.com/abccompany"
+                }
+            }
+        };
+
+
+        const {fullname,company,address,posts} = employers;
+
+        console.log(fullname); // Thuzar Aung
+        console.log(company); // ABC Co.,Ltd
+        console.log(address); // Yangon
+        console.log(posts.officestaff.gender,posts["officestaff"]["salary"]);
+        console.log(posts.driver.gender,posts.driver["salary"]);
+
+
+        // Rename or Alias (:)
+
+        const {gmail : email,facebook : media} = employers.links.social;
+        console.log(gmail); // error
+        console.log(facebook); // error
+
+        console.log(email);
+        console.log(media);
+
+
+        // => Default Values
+
+        const configs = {
+            width:300,
+            color:"Steelblue"
+        };
+
+        const {width=100,margin="10px",color,height=500} = configs;
+
+        console.log(width); // 300
+        console.log(color); // Steelblue
+        console.log(height); // 500
+        console.log(margin); // 10px
+
+        const {bg:background="white",p:padding="20px",flex} = {bg:"black"};
+        // console.log(bg); // error
+        // console.log(p); // error
+        console.log(background); // black
+        console.log(padding); // 20px
+        console.log(flex); // undefined
+
+
+        // => Nested Destructuring
+
+        const student = {
+            name:"Yandanar",
+            address:{
+                city:"Bago",
+                country:"Myanmar"
+            }
+        };
+
+        const {address:{city,country}} = student;
+
+        console.log(city); // Bago
+        console.log(country); // Myanmar
+
+
+    </script>
+
+</body>
+</html>
