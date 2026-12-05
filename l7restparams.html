@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rest Params</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Rest Parameter (...)
+        // Note :: can't set first and between
+
+        function city(val){
+            return val;
+        }
+
+        console.log(city()); // undefined
+        console.log(city('Yangon')); // Yangon
+        console.log(city('Yangon','Mandalay','Bago')); // Yangon
+
+
+        function country(...vals){
+            return vals;
+        }
+
+        console.log(country()); // []
+        console.log(country('Myanmar')); // ['Myanmar']
+        console.log(country('Myanmar','Thailand','Indonesia')); // (3) ['Myanmar', 'Thailand', 'Indonesia']
+
+
+        function place(location,...vals){
+            return location;
+            return vals;
+        }
+
+        console.log(place()); // undefined []
+        console.log(place('Chaungthar')); // Chaungthar []
+        console.log(place('Chaungthar','Ngapali','Ngwesaung')); // Chaungthar (2) ['Ngapali', 'Ngwesaung']
+
+
+        function getinfo(first,last,...cities){
+            console.log("This is firstname = ",first);
+            console.log("This is lastname = ",last);
+            console.log("This is cities = ",cities.join(', '));
+        }
+
+        getinfo();
+        getinfo('aung','kyaw','Yangon');
+        getinfo('Su','Su','Yangon','Myanmar','asis');
+
+
+        function sumresult(...nums){
+
+            let total = 0;
+
+            for(const num of nums){
+                total += num;
+            }
+
+            return total;
+
+        }
+
+        console.log(sumresult(10,20,30,40,50)); // 150
+
+        function totalresult(...nums){
+            const total = nums.reduce((total,curr)=>total+curr,0);
+            return total;
+        }
+
+        console.log(totalresult(10,20,30,40,50)); // 150
+
+
+
+    </script>
+
+</body>
+</html>
