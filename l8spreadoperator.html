@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread Operator</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Spread Operator
+
+        let val;
+        val = Math.max(11,3,5,7,9,11,13,15,17,19,-20,0);
+        console.log(val); // 19
+
+        val = Math.min(11,3,5,7,9,11,13,15,17,19,-20,0);
+        console.log(val); // -20
+
+        val = [10,20,30,40,50];
+        console.log(Math.max(val));  // NaN
+        console.log(Math.min(val));  // NaN
+
+        console.log(val); // [10, 20, 30, 40, 50]
+        console.log(...val); // 10 20 30 40 50
+        console.log(Math.max(...val)); // 50
+        console.log(Math.min(...val)); // 10
+
+
+
+        function sumresult(num1,num2,num3){
+            return num1+num2+num3;
+        }
+
+        console.log(sumresult(1,2,3)) // 6
+        console.log(sumresult([1,2,3])) // 1,2,3undefinedundefined
+
+        const numbers = [10,20,30];
+        console.log(sumresult(...numbers)); // 60
+
+        // => apply(null,array)
+        console.log(sumresult.apply(null,numbers)) // 60
+
+        console.log(Math.max.apply(null,val));  // 50
+        console.log(Math.min.apply(null,val));  // 10
+
+        function getname(name1,name2,name3){
+            console.log("Name1 result = ",name1);
+            console.log("Name2 result = ",name2);
+            console.log("Name3 result = ",name3);
+        }
+
+        getname("su su","yu yu","nu nu"); // Name1 result =  su su Name2 result =  yu yu Name3 result =  nu nu
+        getname(["su su","yu yu","nu nu"]); // Name1 result =  (3) ['su su', 'yu yu', 'nu nu'] Name2 result =  undefined Name3 result =  undefined
+        getname(...["su su","yu yu","nu nu"]); // Name1 result =  su su Name2 result =  yu yu Name3 result =  nu nu
+        getname.apply(null,["su su","yu yu","nu nu"]); // Name1 result =  su su Name2 result =  yu yu Name3 result =  nu nu
+
+
+        const color = "Red";
+        console.log(color); // Red
+        console.log(...color); // R e d
+
+        getname(color); // Name1 result =  Red Name2 result =  undefined Name3 result =  undefined
+        getname(...color); // Name1 result =  R Name2 result =  e Name3 result =  d
+
+        console.log(color); // Red
+        console.log([color]); // ['Red']
+
+        console.log(...[color]); // Red
+
+        console.log([...color]); // (3) ['R', 'e', 'd']
+        console.log(color.split('')); // (3) ['R', 'e', 'd']
+
+        console.log(...["Red"]); // Red
+        console.log([..."Red"]); // (3) ['R', 'e', 'd']
+
+        console.log(...["Red","Green","Blue"]) // Red Green Blue
+        console.log([..."Red","Green","Blue"]) // (5) ['R', 'e', 'd', 'Green', 'Blue']
+        console.log([..."Red",..."Green",..."Blue"]) // (12) ['R', 'e', 'd', 'G', 'r', 'e', 'e', 'n', 'B', 'l', 'u', 'e']
+
+
+        console.log(...[123,456,70,80,90]); // 123 456 70 80 90
+
+        console.log([...'123',...'456',70,80,90]); // (9) ['1', '2', '3', '4', '5', '6', 70, 80, 90]
+        console.log([...[123],...[456],70,80,90]); // (5) [123, 456, 70, 80, 90]
+
+
+        console.log([[123],[456],70,80,90]); // (5) [Array(1), Array(1), 70, 80, 90]
+        console.log([[...'123'],[...'456'],70,80,90]); // (5) [Array(3), Array(3), 70, 80, 90]
+
+
+        // => Spread in Array
+
+        const phones = ["apple","oppo","vivo","samsung"];
+        const cars = ["toyota","suzuki","kia"];
+        const computers = ["mac","aoc","ausu","hp"];
+
+        let myowns = [phones,cars,computers];
+        console.log(myowns); // (3) [Array(4), Array(3), Array(4)]
+
+        myowns = [...phones,...cars,...computers];
+        console.log(myowns); // (11) ['apple', 'oppo', 'vivo', 'samsung', 'toyota', 'suzuki', 'kia', 'mac', 'aoc', 'ausu', 'hp']
+
+
+        // => Spread in object
+
+        const infos = {
+            name:"Honey Nway Oo",
+            gender:"Female",
+            age:25
+        };
+
+        const contacts = {
+            phone:"0911111",
+            city:"Yangon",
+            hascar:true
+        };
+
+        const profiles = {
+            nickname:"Honey",
+            age:30
+        };
+
+
+        let bio = {infos,contacts,profiles};
+        console.log(bio); // {infos: {…}, contacts: {…}, profiles: {…}}
+
+        bio = {...infos,...contacts};
+        console.log(bio); // {name: 'Honey Nway Oo', gender: 'Female', age: 25, phone: '0911111', city: 'Yangon', …}
+
+        bio = {...infos,...contacts,...profiles};
+        console.log(bio); // {name: 'Honey Nway Oo', gender: 'Female', age: 30, phone: '0911111', city: 'Yangon', …}
+
+        bio = {...profiles,...contacts,...infos};
+        console.log(bio); // {nickname: 'Honey', age: 25, phone: '0911111', city: 'Yangon', hascar: true, …}
+
+        bio = {...infos,...profiles,country:"Myanmar",age:40,..."yangon"};
+        console.log(bio); // {0: 'y', 1: 'a', 2: 'n', 3: 'g', 4: 'o', 5: 'n', name: 'Honey Nway Oo', gender: 'Female', age: 40, nickname: 'Honey', country: 'Myanmar'}
+
+
+        const students = [..."Hello",{name:"Yu Yu"}];
+        console.log(students);
+
+        const persons = {
+            name:"Hla Nu Htun",
+            gender:"Female",
+            age:22
+        };
+
+        const phone = '0912345678';
+        const country = "Indonesia";
+        const key1 = "nickname";
+        const key2 = 'favcolor'
+
+        const customers = {
+            ...persons,
+            hascar:true,
+            tel:phone,
+            country:country,
+            [key1]:"Hla Nu",
+            [key2]:"Pink"
+        };
+
+        console.log(customers); // {name: 'Hla Nu Htun', gender: 'Female', age: 22, hascar: true, tel: '0912345678', …}
+
+        const keyassign = (obj,key,val) => {
+            const getjob1 = obj;
+            getjob1[key] = val;
+            console.log(getjob1); // {name: 'Hla Nu Htun', gender: 'Female', age: 22, hascar: true, tel: '0912345678', …}
+
+            const getobj2 = {
+                ...obj
+            };
+            getobj2[key] = val;
+
+            console.log(getobj2); // {name: 'Hla Nu Htun', gender: 'Female', age: 22, hascar: true, tel: '0912345678', …}
+
+
+            const getobj3 = {
+                ...obj,
+                [key]:val
+            };
+
+            console.log(getjob3); // {name: 'Hla Nu Htun', gender: 'Female', age: 22, hascar: true, tel: '0912345678', …}
+
+        };
+
+        keyassign(customers,'job','Developer');
+
+    </script>
+
+</body>
+</html>

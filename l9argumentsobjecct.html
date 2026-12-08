@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arguments Object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Arguments Object
+
+            // Note:: Argument object can't set in arrow function
+
+            function getname(first,last){
+                console.log(first,last); // Hsu Myat
+            }
+
+            getname("Hsu","Myat");
+
+            function getfullname(first,middle,last){
+                console.log(first,middle,last); // Hsu Myat Noe
+
+                console.log(arguments); // Arguments(3) ['Hsu', 'Myat', 'Noe', callee: ƒ, Symbol(Symbol.iterator): ƒ]
+                console.log(typeof arguments) // object
+
+                console.log(arguments[0]); // Hsu
+                console.log(arguments[0]); // Myat
+                console.log(arguments[0]); // Noe
+
+            }
+
+            getfullname("Hsu","Myat","Noe");
+
+
+            function getcountry(){
+                console.log(arguments);
+                console.log(arguments[0]);
+                console.log(arguments[1]);
+            }
+
+            // getcountry(); // Arguments [callee: ƒ, Symbol(Symbol.iterator): ƒ]
+            getcountry("Thailand","Srilanka"); // Arguments(2) ['Thailand', 'Srilanka', callee: ƒ, Symbol(Symbol.iterator): ƒ]
+
+
+            // error
+            // const getcity = ()=>{
+            //     console.log(arguments);
+            // };
+            // getcity('Bago');
+
+    </script>
+
+</body>
+</html>
