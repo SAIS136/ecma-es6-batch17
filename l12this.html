@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>this Keyword</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // this Keyword (static scope , lexical scope)
+
+        console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // regular function , traditional function
+        function morning(){
+            console.log("Good Morning");
+            console.log(this);
+        }
+
+        morning(); // Good Morning // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // Nameless Regular Function
+        const afternoon = function(){
+            console.log("Good Afternoon");
+            console.log(this);
+        }
+
+        afternoon(); // Good Afternoon // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // Nameless Arrow Function
+        const evening = ()=>{
+            console.log("Good Evening");
+            console.log(this);
+        }
+
+        evening(); // Good Evening // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // Callback Regular Function
+        setTimeout(function(){
+            console.log("Good Night"); // Good Night
+            console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+        },3000);
+
+        // Callback Arrow Function      = this Work
+        setTimeout(()=>{
+            console.log("Good Bye"); // Good Bye
+            console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+        },3000);
+
+        function outside(){
+
+            let outerval = "Outer Value";
+
+            function inside(){
+                console.log(outerval); // Can Use outside variable
+                console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                console.log(this.outerval); // undefined
+            }
+
+            const inner = ()=>{
+                console.log(outerval); // Can Use outside variable
+                console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                console.log(this.outerval); // undefined
+            }
+
+            inside();
+            inner();
+
+        }
+
+        outside(); // Outer Value
+
+
+        // => For Object
+
+        // (NRW) Name Less Regular Function   = this Work
+        // (NAN) Name Less Arrow Function     = this Not Work
+
+        // (CRN) Callback Regular Function    = this Not Work
+        // (CAW) Callback Arrow Function      = this Work
+
+
+        const obj1 = {
+
+            name:"Kyaw Kyaw",
+            age:30,
+            city:"Yangon",
+
+            myfun1:function(){
+                console.log(this);
+            },
+
+            myfun2:()=>{
+                console.log(this);
+            }
+
+        };
+
+        obj1.myfun1(); // {name: 'Kyaw Kyaw', age: 30, city: 'Yangon', myfun1: ƒ, myfun2: ƒ}
+        obj1.myfun2(); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+
+        const obj3 = {
+
+            name:"Tun Tun",
+            city:"Mandalay",
+            job:"Engineer",
+            salary:500000,
+
+            getname:function(){
+
+                const funone = function(){
+                    console.log(name); // empty
+                    console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    console.log(this.name); // empty
+                }
+
+                funone();
+
+            },
+
+            getcity:function(){
+
+                const funtwo = ()=>{
+                    console.log(this); // {name: 'Tun Tun', city: 'Mandalay', job: 'Engineer', salary: 500000, getname: ƒ, …}
+                    // console.log(city); // Uncaught ReferenceError: city is not defined
+                    console.log(this.city); // Mandalay
+                }
+
+                funtwo();
+
+            },
+
+            getjob:()=>{
+
+                const funthree = function(){
+                    console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    // console.log(job); // Uncaught ReferenceError: job is not defined
+                    console.log(this.job); // undefined
+                }
+
+                funthree();
+
+            },
+
+            // Note :: NAN > CAW => this not working
+            getsalary:()=>{
+
+                const funfour = () =>{
+                    console.log(this); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    // console.log(job); // Uncaught ReferenceError: job is not defined
+                    console.log(this.job); // undefined
+                }
+
+                funfour();
+
+            }
+
+
+        }
+
+        obj3.getname();
+        obj3.getcity();
+        obj3.getjob();
+        obj3.getsalary();
+
+
+    </script>
+
+</body>
+</html>

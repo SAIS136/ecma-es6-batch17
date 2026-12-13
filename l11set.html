@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Set Object
+
+        const colors = ["red","green","blue","red","blue"];
+        console.log(colors); // (5) ['red', 'green', 'blue', 'red', 'blue']
+        console.log(colors.length); // 5
+        console.log(typeof colors); // object
+
+        // Removing Duplicates From An Array
+        const colorsset = new Set(colors);
+        console.log(colorsset); // Set(3) {'red', 'green', 'blue'}
+        console.log(colorsset.size); // 3
+        console.log(typeof colorsset); // object
+
+
+        // =>Set() to Array, Converting Set to Array
+
+        const colorarrs = Array.from(colorsset);
+        console.log(colorarrs); // (3) ['red', 'green', 'blue']
+
+        const colourarrs = [...colorsset];
+        console.log(colorarrs); // (3) ['red', 'green', 'blue']
+
+
+        const names = new Set();
+        names.add("aung aung");
+        names.add("kyaw kyaw");
+        names.add("yu yu").add("nu nu").add("hla hla");
+        console.log(names); // Set(5) {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hla hla'}
+        console.log(names.size); // 5
+        console.log(names[0]); // undefined
+
+        names.forEach(name => console.log(name));
+
+    </script>
+
+</body>
+</html>

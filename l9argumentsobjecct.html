@@ -50,6 +50,95 @@
             // };
             // getcity('Bago');
 
+
+            function getnumber(){
+                console.log(arguments); // Arguments(5) [10, 20, 30, 40, 50, callee: ƒ, Symbol(Symbol.iterator): ƒ]
+
+                let result = 0;
+
+                for(const val of arguments){
+                    // console.log(val);
+
+                    result += val;
+
+                }
+
+                return result;
+
+            }
+
+            // getnumber(10,20,30,40,50);
+            console.log(getnumber(10,20,30,40,50));
+
+
+            function totalresults(){
+                console.log(arguments); // Arguments(5) [10, 20, 30, 40, 50, callee: ƒ, Symbol(Symbol.iterator): ƒ]
+
+                let result = 0;
+
+                for(let x = 0 ; x < arguments.length ; x++){
+                    result += arguments[x]
+                }
+
+                return result;
+
+            }
+
+            console.log(totalresults(10,20,30,40,50)); // 150
+            console.log(totalresults(...[10,20,30,40,50])); // 150
+
+            const amounts = [10,20,30,40,50];
+            console.log(totalresults(...amounts)); // 150
+
+            const arrs = [10,20,30,40,50];
+
+            const totalvalue = arrs.reduce((total,curr)=>(total += curr),0);
+            console.log(totalvalue); // 150
+
+            // error
+            // function sumresult(){
+            //     // return arguments;
+            //     const sumvalue = arguments.reduce((total,curr)=>(total += curr),0);
+            //     return sumvalue;
+            // }
+
+            // console.log(sumresult(10,20,30,40,50)); // l9argumentsobjecct.html:100 Uncaught TypeError: arguments.reduce is not a function
+
+
+            function sumresult(){
+                // return Array.from(arguments);
+                const myarrs = Array.from(arguments);
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;
+            }
+
+            console.log(sumresult(10,20,30,40,50)); // 150
+
+
+            function calculate(){
+                myarrs =[...arguments];
+                // return myarrs;
+
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;
+            }
+
+            console.log(calculate(10,20,30,40,50)); // 150
+            console.log(calculate(...[10,20,30,40,50]));
+
+
+            function colorlists(){
+
+                const colors = Array.from(arguments);
+
+                return colors.map((color,index)=>{
+                    return `${++index} is ${color} color.`;
+                });
+
+            }
+
+            console.log(colorlists("red","green","blue"));
+
     </script>
 
 </body>
