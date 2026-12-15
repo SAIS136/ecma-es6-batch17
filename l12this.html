@@ -109,6 +109,7 @@
             job:"Engineer",
             salary:500000,
 
+            // Note : NRW > CRN = this not working
             getname:function(){
 
                 const funone = function(){
@@ -121,6 +122,7 @@
 
             },
 
+            // Note : NRW > CAW = this working
             getcity:function(){
 
                 const funtwo = ()=>{
@@ -133,6 +135,7 @@
 
             },
 
+            // Note : NAN > CRN = this not working
             getjob:()=>{
 
                 const funthree = function(){
@@ -158,7 +161,6 @@
 
             }
 
-
         }
 
         obj3.getname();
@@ -167,6 +169,105 @@
         obj3.getsalary();
 
 
+        // => let and const are not added value to Window Global Scope
+        // (In Terminal)
+
+        // var name = "aung aung"
+        // name; // aung aung
+        // window.name; // aung aung
+        // window; // (extend window > name (yes))
+
+        // var city = "yangon"
+        // city; // yangon
+        // window.city; // yangon
+        // window; // (extend window > city (yes))
+
+        // let fullname = "su su"
+        // fullname; // su su
+        // window.fullname; // undefined
+        // window; // (extend window > fullname (no))
+
+        // let country = "Myanmar"
+        // country; // Myanmar
+        // window.country; // undefined
+        // window; // (extend window > country (no))
+
+        // const age = 25
+        // age; // 25
+        // window.age; // undefined
+        // window; // (extend window > age (no))
+
+
+        const items = {
+            product:"iphone 16",
+            price:2000,
+
+            info:function(){
+                return `${this.product} Price is based on ${this.price} USD.`;
+            },
+
+            discount:()=>{
+                return `${this.price} USD for ${this.product}! Get 20% cash back!`;
+            },
+
+        }
+
+        console.log(items);
+        console.log(items.info()); // iphone 16 Price is based on 2000 USD.
+        console.log(items.discount()); // undefined USD for undefined! Get 20% cash back!
+
+
+        const group = {
+            members:["aung aung","su su"],
+            groupname:"Frontend Designer",
+
+            // NAN
+            groupmembers:()=>{
+                console.log(`There are 2 members on this ${this.groupname} group.`);
+            },
+
+            // NRW > CAW
+            groupinfo:function(){
+                return this.members.map(member=>{
+                    console.log(`${member} is on ${this.groupname} group.`);
+                });
+            },
+
+            // NRW > CRN
+            groupsay:function(){
+                return this.members.map(function(member){
+                    console.log(`${member} is key person on this ${this.groupname} group.`);
+                });
+            },
+
+        }
+
+        console.log(group);
+        group.groupmembers(); // There are 2 members on this undefined group.
+        group.groupinfo(); // aung aung is on Frontend Designer group.,su su is on Frontend Designer group.
+        group.groupsay(); // aung aung is key person on this undefined group. , su su is key person on this undefined group.
+
+
+        const inventory = [
+            {title:"Redbull",price:2500},
+            {title:"Sponsor",price:1500}
+        ];
+
+        function createitem(inventory){
+            return{
+                inventory,
+                itemvalue:function(){
+                    return this.inventory.reduce((total,curr)=>{
+                        total += curr.price
+                        return total;
+                    },0)
+                }
+            }
+        }
+
+        const getresult = createitem(inventory);
+        console.log(getresult);
+        console.log(getresult.itemvalue()); // 4000
     </script>
 
 </body>
