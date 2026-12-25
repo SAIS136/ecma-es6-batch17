@@ -89,7 +89,122 @@
         clientTwo.login();
         clientTwo.logout();
 
+        // => class
 
+        // PascaleCase
+        // camelCase
+        // snake_case
+
+        // "new" Keyword
+        // (i) create a new empty object {}
+        // (ii) binds the value of "this" to the new empty object
+        // (iii) call the constructor function to "build" the object
+
+        class User{
+
+            // Constructor Function
+
+            constructor(username,email){
+                // properties
+                this.username = username;
+                this.email = email;
+            }
+
+            // instance method
+            login = () =>{
+                console.log("You are logged in");
+            }
+
+            logout(){
+                console.log("you are logged out");
+            }
+
+        }
+
+        const userOne = new User("hnin hnin","hninhnin@gmail.com");
+        const userTwo = new User("min min","minmin@gmail.com");
+        const userThree = new User("soe soe","soesoe@gmail.com");
+
+
+        console.log(userOne); // Object { login: login(), username: "hnin hnin", email: "hninhnin@gmail.com" }
+        console.log(userOne.username); // hnin hnin
+        console.log(userOne.email); // hninhnin@gmail.com
+
+        console.log(userTwo);
+        console.log(userTwo.username); // hnin hnin
+        console.log(userTwo.email); // minmin@gmail.com
+
+        console.log(userThree.username); // soe soe
+        console.log(userThree.email); // soesoe@gmail.com
+
+        userOne.login(); // You are logged in
+        userTwo.logout(); // you are logged out
+        userThree.logout(); // you are logged out
+
+
+
+        class Employee{
+
+            constructor(name) {
+                this.name = name;
+                this.codes = function(){
+                    return "PHP,Laravel,React";
+                }
+            }
+
+            salary = (amount,currency) => {
+                return `${amount} ${currency} per month`;
+            }
+
+            contact(){
+                return "No.10. Shwebo St, Mandalay."
+            }
+
+        }
+
+        const employeeObj = new Employee("Hsu Hsu");
+
+        console.log(employeeObj); // Object { salary: salary(amount, currency), name: "Hsu Hsu", codes: codes() }
+        console.log(employeeObj.name); // Hsu Hsu
+        console.log(employeeObj.codes()); // PHP,Laravel,React
+        console.log(employeeObj.salary(500,"usd")); // 500 usd per month
+        console.log(employeeObj.contact()); // No.10. Shwebo St, Mandalay.
+
+
+
+        class Person{
+
+            constructor(firstname,lastname,city) {
+                this.firstname = firstname;
+                this.lastname = lastname;
+                this.city = city;
+            }
+
+            getfullname = (title)=>{
+                return `${title}.${this.firstname} ${this.lastname}`;
+            }
+
+        }
+
+        const personObj = new Person("Aung","Kyaw Kyaw","Yangon");
+
+        console.log(personObj); // Object { getfullname: getfullname(title), firstname: "Aung", lastname: "Kyaw Kyaw", city: "Yangon" }
+
+        console.log(personObj.firstname,personObj.lastname); // Aung Kyaw Kyaw
+        console.log(personObj.city); // Yangon
+        console.log(personObj.getfullname("Mr")); // Mr.Aung Kyaw Kyaw
+
+
+        const personObj2 = new Person("Nu Nu","Aye",["Yangon","Bago"]);
+
+        console.log(personObj2); // Object { getfullname: getfullname(title), firstname: "Nu Nu", lastname: "Aye", city: (2) […] }
+        console.log(personObj2.firstname,personObj2.lastname); // Nu Nu Aye
+        console.log(personObj2.city); // Array [ "Yangon", "Bago" ]
+        console.log(personObj2.city[0]); // Yangon
+        console.log(personObj2.city[1]); // Bago
+        console.log(personObj2["city"][0]); // Yangon
+        console.log(personObj2["city"][1]); // Bago
+        console.log(personObj2.getfullname("Ms")); // Ms.Nu Nu Aye
 
 
 

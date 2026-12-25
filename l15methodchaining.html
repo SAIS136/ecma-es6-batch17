@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Method Chaining</title>
+</head>
+<body>
+    <script type="text/javascript">
+
+        // Method Chaining
+
+    class Gamer{
+
+        constructor(username){
+            this.username = username;
+            this.points = 0;
+        }
+
+        login(){
+            console.log(`${this.username} just logged in`);
+            return this; // Enable Chaining
+        }
+
+        logout(){
+            console.log(`${this.username} just logged out`);
+            return this; // Enable Chaining
+        }
+
+        earnpoint(){
+            this.points += 10;
+            console.log(`${this.username} got ${this.points} gift points`);
+            return this; // Enable Chaining
+        }
+
+    }
+
+    const gamerObj = new Gamer("Thura");
+
+    // gamerObj.login();
+    // gamerObj.earnpoint();
+    // gamerObj.earnpoint();
+    // gamerObj.logout();
+
+    gamerObj.login().earnpoint().earnpoint().logout();
+
+
+    class User{
+
+        constructor(){
+            this.info = {};
+        }
+
+        setname(name){
+            this.info.name = name;
+            return this;
+        }
+
+        setage(age){
+            this.info.age = age;
+            return this;
+        }
+
+        setcity(city){
+            this.info.city = city;
+            return this;
+        }
+
+        getinfo(){
+            return this.info;
+        }
+
+    }
+
+    const getuserdata = new User()
+                        .setname("Tun Yati")
+                        .setage(25)
+                        .setcity("Mandalay")
+                        .getinfo();
+
+    console.log(getuserdata); // Object { name: "Tun Yati", age: 25, city: "Mandalay" }
+
+
+    </script>
+</body>
+</html>
