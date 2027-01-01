@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor function</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => (i) Factory Function
+
+        function info(val){
+
+            return{
+
+                // properties
+                name:val,
+
+                // methods
+                job:function(){
+                    console.log(`${val} is Frontend Web Developer`);
+                }
+
+            }
+
+        }
+
+        const getinfo = info("Aung Aung");
+        console.log(getinfo); // Object { name: "Aung Aung", job: job() }
+        console.log(getinfo.name); // Aung Aung
+        getinfo.job(); // Aung Aung is Frontend Web Developer
+
+
+
+        // => (ii) Constructor Function
+
+        // Method 1
+
+        function Phone(brand){
+
+            this.brand = brand;
+
+            this.like = function(){
+                console.log(`I love ${brand}`);
+            }
+
+            // console.log(this); // Object { brand: "iPhone", like: like() }
+
+        }
+
+        const phoneObj = new Phone("iPhone");
+
+        console.log(phoneObj); // Object { brand: "iPhone", like: like() }
+        console.log(phoneObj.brand); // iPhone
+        phoneObj.like(); // I love iPhone
+
+        const getobjkeys = Object.keys(phoneObj);
+        console.log(getobjkeys); // Array [ "brand", "like" ]
+
+        const getobjvalues = Object.values(phoneObj);
+        console.log(getobjvalues); // Array [ "iPhone", like() ]
+
+
+        // Adding Properties
+
+        phoneObj.madeby = "China";
+        phoneObj["osversion"] = "IOS 18";
+        phoneObj.price = {pro:1000,promax:1500};
+
+        phoneObj.colors = function(){
+            console.log("All colors are same price");
+        };
+
+        console.log(phoneObj); // Object { brand: "iPhone", like: like(), madeby: "China", osversion: "IOS 18", price: {…}, colors: colors() }
+
+
+        // Delete Properties, Methods
+
+        delete phoneObj.madeby;
+        delete phoneObj.colors;
+        console.log(phoneObj); // Object { brand: "iPhone", like: like(), osversion: "IOS 18", price: {…} }
+
+
+        // Method 2
+
+        const Computer = new Function('brand',`
+            this.brand = brand;
+            this.like = function(){
+                console.log("I love computer");
+            }
+        `);
+
+        const computerObj = new Computer("Dell");
+
+        console.log(computerObj); // Object { brand: "Dell", like: like() }
+        console.log(computerObj.brand); // Dell
+        computerObj.like(); // I love computer
+
+
+        console.log(Phone.name); // Phone
+        console.log(Computer.name); // anonymous
+
+        console.log(Phone.length); // 1 (it's means 1 parameter)
+        console.log(Computer.length); // 1 (it's means 1 parameter)
+
+
+        for(key in computerObj){
+            // console.log(key); // brand, like
+
+            // console.log(key,computerObj[key]);
+
+            if(typeof computerObj[key] !== "function"){
+                console.log(key,computerObj[key]); // brand Dell
+            }
+        }
+
+
+        // Check properties name exists or not
+
+        if("brand" in computerObj){
+            console.log("Yes,computerObj has a brand keyname");
+        }else{
+            console.log("No");
+        }
+
+
+
+
+    </script>
+
+</body>
+</html>

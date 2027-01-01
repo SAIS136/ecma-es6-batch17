@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>use strict</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // use strict
+
+        // x = 10;
+        // console.log(x); // 10
+
+        // "use strict";
+        // y = 20;
+        // console.log(y); // Uncaught ReferenceError: assignment to undeclared variable x
+
+
+
+        // => Prevent this from refering to Global object
+
+        // function greet(){
+        //     console.log(this);
+        // }
+
+        // greet(); // Window
+
+
+        // "use strict";
+
+        // function sayhi(){
+        //     console.log(this);
+        // }
+
+        // sayhi(); // undefined
+
+
+        // => Prevent
+
+        // const students ={
+        //     name:"Su Su",
+        //     name:"Aung Aung"
+        // };
+
+        // console.log(students.name); // Aung Aung
+
+
+        // "use strict"
+
+        // const staffs ={
+        //     name:"Su Su",
+        //     name:"Aung Aung"
+        // };
+
+        // console.log(staffs); // Object { name: "Aung Aung" }
+
+
+
+        // class Mobile {
+        //     brand=()=> {
+        //         console.log(this);
+        //     }
+        // }
+
+        // const mobileObj = new Mobile();
+
+        // Method call
+        // mobileObj.brand(); // Object Mobile { brand: brand() }
+
+        // Function call
+        // const getmobilebrand = mobileObj.brand;
+        // getmobilebrand(); // Object Mobile { brand: brand() }
+
+
+        // "use strict"
+
+        // class Phone {
+        //     brand=()=> {
+        //         console.log(this);
+        //     }
+        // }
+
+        // const phoneObj = new Phone();
+
+        // Method call
+        // phoneObj.brand(); // Object Phone { brand: brand() }
+
+        // Function call
+        // const getphonebrand = phoneObj.brand;
+        // getphonebrand(); // Object Mobile { brand: brand() }
+
+
+    </script>
+
+</body>
+</html>

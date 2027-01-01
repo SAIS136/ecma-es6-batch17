@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>use strict with constructor function</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+
+        // class Mobile {
+        //     brand=()=> {
+        //         console.log(this);
+        //     }
+        // }
+
+        // const mobileObj = new Mobile();
+
+        // // Method call
+        // mobileObj.brand(); // Object Mobile { brand: brand() }
+
+        // // Function call
+        // const getmobilebrand = mobileObj.brand;
+        // getmobilebrand(); // Object Mobile { brand: brand() }
+
+
+        // function Car(){
+        //     this.brand = function(){
+        //         console.log(this);
+        //     }
+        // }
+
+        // const carObj = new Car();
+
+        // // Method call
+        // carObj.brand(); // Object Mobile { brand: brand() }
+
+        // // Function call
+        // const getcarbrand = carObj.brand;
+        // getcarbrand(); // Window
+
+
+
+        // "use strict"
+
+        // class Phone {
+        //     brand=()=> {
+        //         console.log(this);
+        //     }
+        // }
+
+        // const phoneObj = new Phone();
+
+        // // Method call
+        // phoneObj.brand(); // Object Phone { brand: brand() }
+
+        // // Function call
+        // const getphonebrand = phoneObj.brand;
+        // getphonebrand(); // Object Mobile { brand: brand() }
+
+
+        "use strict"
+
+        const Vehicle = function (){
+            this.brand = function(){
+                console.log(this);
+            }
+        }
+
+        const vehicleObj = new Vehicle();
+
+        // Method call
+        vehicleObj.brand(); // Object Vehicle { brand: brand() }
+
+        // Function call
+        const getvehiclebrand = vehicleObj.brand;
+        getvehiclebrand(); // undefined
+
+    </script>
+
+</body>
+</html>

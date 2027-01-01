@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optional Chaining Operator</title>
+</head>
+<body>
+    <script type="text/javascript">
+
+        // Optional Chaining Operator ( ?. )  // Avoiding runtime errors
+
+        // Syntax
+        // object?.property
+        // object?.[expression]
+        // object?.method()
+
+        // => Accessing Object Properties
+
+        let students = {
+            name:"Aye Aye",
+            address:{
+                city:"Yangon",
+                country:"Myanmar"
+            }
+        };
+
+        console.log(students.name ? students.name : 'no data'); // Aye Aye
+        console.log(students?.name); // Aye Aye
+
+        // console.log(students.contact.phone ? students.contact.phone : 'no data'); // Uncaught TypeError: can't access property "phone", students.contact is undefined
+        console.log(students?.contact?.phone); // undefined
+
+        console.log(students?.address?.city); // Yangon
+
+
+
+        // => Accessing Array Properties
+
+        let staffs = [
+            {name:"Bo Bo"},
+            null,
+            {name:"Mi Ni"},
+            undefined
+        ];
+
+        console.log(staffs[0]?.name); // Bo Bo
+        console.log(staffs[1]?.name); // null
+        console.log(staffs[2]?.name); // Mi Ni
+        console.log(staffs[3]?.name); // undefined
+        console.log(staffs[10]?.name); // undefined
+
+
+        // => Calling Method
+
+        let employees = {
+            sayhi(){
+                return "Hello Boss!";
+            }
+        }
+
+        console.log(employees?.sayhi()); // Hello Boss!
+        // console.log(employees.saygoodbye()); // Uncaught TypeError: employees.saygoodbye is not a function
+        console.log(employees?.saygoodbye?.()); // undefined
+
+
+
+        // => Accessing Dynamic Properties
+
+        let users = {
+            setting:{
+                theme:"dark mode"
+            }
+        };
+
+        let key = "theme";
+
+        console.log(users?.setting?.theme); // dark mode
+        console.log(users?.setting?.[key]); // dark mode
+        console.log(users?.config?.[key]); // undefined
+
+
+        // => OCO (?.) wiwth Coalescing Operator (??)
+
+        let worker = {
+            nrc:"10/MaLaMa(N)12345",
+            passport:null
+        };
+
+        let getnrc = worker?.nrc ?? "No NRC";
+        console.log(getnrc); // 10/MaLaMa(N)12345
+
+        let getpassport = worker?.passport ?? "No Passport";
+        console.log(getpassport); // No Passport
+
+        // let getpassporttype = worker.passport.type ?? "PV"; // Uncaught TypeError: can't access property "type", worker.passport is null
+        let getpassporttype = worker?.passport?.type ?? "PV";
+        console.log(getpassporttype); // No Passport
+
+
+
+    </script>
+</body>
+</html>
